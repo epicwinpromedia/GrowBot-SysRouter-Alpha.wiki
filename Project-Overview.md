@@ -18,7 +18,7 @@ SysRouter lets registered engines provide typed primitives. Developers compose p
 The reference implementation includes two shadow-first capabilities:
 
 - **Fuzzy commands** can identify a phrasing of an exposed GrowBot command that the existing deterministic readers did not match.
-- **Emote** reads speech and replies to select an expression alongside dialogue.
+- **Emote** is the reference third-party plugin. It reads the person's speech and the creature's replies, knowing who spoke, and selects one of 13 faces alongside the dialogue. Its on-device engine is the 13-face n-gram, the MVP pace car and fallback.
 
 A siren attachment is a documented design example, not a shipped product feature.
 
@@ -30,14 +30,16 @@ The [mission](https://github.com/epicwinpromedia/GrowBot-SysRouter-Alpha/blob/ma
 
 ## Alpha status and caveats
 
-The repository includes both implemented behavior and design proposals. Each SysRouter document uses status labels such as built, specified, differs, proposal, or open; check the status in the source document before relying on a feature. The architecture document is a draft and does not supersede the current specification until accepted.
+This is the v1 submission (2026-12-13). Everything listed above is built and tested: `node sysrouter/test/run-all.mjs` runs 15 suites, and the tests catch all 77 deliberately broken versions of the router. The small on-device sentiment model planned as emote's primary engine is not part of v1.
+
+The repository includes both implemented behavior and design proposals. Each SysRouter document uses status labels such as built, specified, differs, proposal, or open; check the status in the source document before relying on a feature. The architecture document (v3) and the SRP-1 and EFK-1 standards are accepted and submitted with v1. The specification has not yet been rewritten in the architecture's structure; its `[built]` labels say what the code does.
 
 Some hardware and network limitations are outside the router's boundary. The threat model notes that the relay's pairing code acts as a password, the browser page is one JavaScript scope, and an attachment's hardware may act independently of the router. This project does not claim that the full robot or hosted application is secure.
 
 ## Source documents
 
 - [Mission and vocabulary](https://github.com/epicwinpromedia/GrowBot-SysRouter-Alpha/blob/main/sysrouter/MISSION.md)
-- [Architecture draft](https://github.com/epicwinpromedia/GrowBot-SysRouter-Alpha/blob/main/sysrouter/ARCHITECTURE.md)
+- [Architecture (v3)](https://github.com/epicwinpromedia/GrowBot-SysRouter-Alpha/blob/main/sysrouter/ARCHITECTURE.md)
 - [Normative SysRouter specification](https://github.com/epicwinpromedia/GrowBot-SysRouter-Alpha/blob/main/sysrouter/SPEC.md)
 - [SRP-1 plugin standard](https://github.com/epicwinpromedia/GrowBot-SysRouter-Alpha/blob/main/sysrouter/standards/SRP-1-PLUGINS.md)
 - [EFK-1 Emote FaceKit standard](https://github.com/epicwinpromedia/GrowBot-SysRouter-Alpha/blob/main/sysrouter/standards/EFK-1-EMOTE-FACEKIT.md)
