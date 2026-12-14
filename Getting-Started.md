@@ -22,10 +22,10 @@ node sysrouter/tools/serve.mjs
 The local server prints its address. Open the corresponding pages:
 
 - Bench: `http://localhost:8765/sysrouter/demo/`
-- Plugin panel: `http://localhost:8765/sysrouter/panel/`
+- SysRouter Console (plugins, kind registry, models): `http://localhost:8765/sysrouter/panel/`
 - Emote FaceKit Workshop: `http://localhost:8765/sysrouter/ext/emote/surface/`
 
-The bench lets you enter sample speech and inspect engine decisions and journal rows. The no-key path uses local engines; hosted engines require separate configuration. The demo is a development surface, not evidence that the production GrowBot app has adopted SysRouter.
+The bench lets you enter sample speech and inspect engine decisions and journal rows. The Console lets you install, activate and configure plugins, browse the kind registry, and run registered models side by side on a question. The Workshop lets you try FaceKits and type lines as the person or the creature, and see which face the on-device n-gram picks. The no-key path uses local engines; hosted engines require separate configuration. The demo is a development surface, not evidence that the production GrowBot app has adopted SysRouter.
 
 For code layout and the benchmark workflow, see [`sysrouter/README.md`](https://github.com/epicwinpromedia/GrowBot-SysRouter-Alpha/blob/main/sysrouter/README.md).
 
