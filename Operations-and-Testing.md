@@ -8,10 +8,12 @@ From the repository root:
 
 ```bash
 node sysrouter/test/run-all.mjs
+node sysrouter/tools/srp-validate.mjs sysrouter/ext/_template
+node sysrouter/tools/srp-validate.mjs sysrouter/ext/fuzzy
 node sysrouter/tools/srp-validate.mjs sysrouter/ext/emote
 ```
 
-The first command runs the SysRouter tests. The second validates the bundled Emote plugin package and FaceKit content. CI configuration is in [`.github/workflows/sysrouter.yml`](https://github.com/epicwinpromedia/GrowBot-SysRouter-Alpha/blob/main/.github/workflows/sysrouter.yml).
+The first command runs the SysRouter tests: 15 suites, including the mutation check, in which the tests must catch all 77 deliberately broken versions of the router. The others validate the three bundled plugin packages, and for emote its FaceKit content, as CI does. CI configuration is in [`.github/workflows/sysrouter.yml`](https://github.com/epicwinpromedia/GrowBot-SysRouter-Alpha/blob/main/.github/workflows/sysrouter.yml).
 
 After updating the read-only app snapshot, check integration anchors and reader compatibility:
 
@@ -30,6 +32,12 @@ The benchmark suite can make paid hosted calls and should be run only with expli
 - `node bench/run.mjs --local` runs the no-key arms.
 - `node bench/browser.mjs` runs browser measurements and requires Playwright's Chromium.
 - `node bench/report.mjs` rebuilds tables from already-collected files in `results/raw/` without network access.
+
+The emote n-gram has its own pipeline, which needs no key or network:
+
+- `node data/review-emote.mjs <sheet-rows.json>` imports B's review verdicts into `data/review/emote-review.json`.
+- `node data/build-emote.mjs` builds emote dataset v2 (`data/v2/`). It refuses to run unless every line has a review verdict.
+- `node bench/train-emote.mjs` trains `emote.ngram-v2`, fits its gate, regenerates the plugin's engine (`ext/emote/engines/ngram.js`) and writes `results/EMOTE-NGRAM.md`. Its figures are 5-fold cross-validated, because the model trains on every line.
 
 Benchmark data sources, licenses, splits, and limitations are documented in the [data sheet](https://github.com/epicwinpromedia/GrowBot-SysRouter-Alpha/blob/main/sysrouter/data/DATASHEET.md). Keep generated results and raw replies attributable to their data and provider configuration.
 
