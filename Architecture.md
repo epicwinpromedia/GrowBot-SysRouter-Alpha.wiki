@@ -12,7 +12,7 @@ The system connects registered events, triggers, commands, capabilities, primiti
 4. An engine that provides a required primitive supplies a result.
 5. The capability may publish an event, request an exposed command, or operate an attachment, subject to its permissions and configuration.
 
-Registrations are validated before use. In the v3 architecture draft, the registry has a kind layer for contracts and a thing layer for concrete registrations. The current implementation has the thing registry; the kind registry is specified as a future design and is not yet implemented.
+Registrations are validated before use. The registry has two layers, both built: a **kind registry** of contracts (what each kind of thing is and how a value of it is checked) and a **thing registry** of concrete registrations, each checked against its kind. One central validator (`src/validator.js`) checks registrations, plugin packages (SRP-1, stages V1–V11), FaceKits (EFK-1) and every engine reply. The runtime, the FaceKit Workshop, the Console and the `srp-validate` CLI all use it.
 
 ## Boundary and safety model
 
@@ -36,13 +36,13 @@ Plugins follow the [SRP-1 standard](https://github.com/epicwinpromedia/GrowBot-S
 ## Reference capabilities
 
 - **Fuzzy commands:** tries the existing deterministic readers first and can use configured decision engines to select from the commands the host exposed.
-- **Emote:** processes speech and replies to select an expression alongside dialogue.
+- **Emote:** the reference third-party plugin. It reads both speakers and selects one of 13 faces (EFK-1). Engines are told who spoke (`from: 'person' | 'creature'`). Its on-device engine is the 13-face n-gram `emote.ngram-v2`, which runs in a Worker with its model inlined and no network, behind a fitted gate. Hosted engines (Jev, Clef) can be compared with it on the same question in the Console. The small on-device sentiment model planned as its primary engine is not in v1.
 - **Siren attachment:** a documented design example for a developer-owned sensor and actuator. It is not a shipped hardware feature.
 
 The first two capabilities are implemented in shadow mode. Do not assume live command requests are wired into the production GrowBot application.
 
 ## Reading the design and implementation status
 
-Start with the [mission](https://github.com/epicwinpromedia/GrowBot-SysRouter-Alpha/blob/main/sysrouter/MISSION.md), then read the current [specification](https://github.com/epicwinpromedia/GrowBot-SysRouter-Alpha/blob/main/sysrouter/SPEC.md). The [architecture document](https://github.com/epicwinpromedia/GrowBot-SysRouter-Alpha/blob/main/sysrouter/ARCHITECTURE.md) is a draft and labels features as built, carried, new, proposed, or deferred. Check those labels and the code before treating a design rule as implemented.
+Start with the [mission](https://github.com/epicwinpromedia/GrowBot-SysRouter-Alpha/blob/main/sysrouter/MISSION.md), then read the current [specification](https://github.com/epicwinpromedia/GrowBot-SysRouter-Alpha/blob/main/sysrouter/SPEC.md). The [architecture document](https://github.com/epicwinpromedia/GrowBot-SysRouter-Alpha/blob/main/sysrouter/ARCHITECTURE.md) (v3, accepted and submitted with v1) labels features as built, carried, new, proposed, or deferred. Check those labels and the code before treating a design rule as implemented.
 
 The [requirements](https://github.com/epicwinpromedia/GrowBot-SysRouter-Alpha/blob/main/sysrouter/REQUIREMENTS.md) link behavior to tests and evidence. The [threat model](https://github.com/epicwinpromedia/GrowBot-SysRouter-Alpha/blob/main/sysrouter/THREAT-MODEL.md) describes limitations as well as mitigations.
